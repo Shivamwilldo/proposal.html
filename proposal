@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For You ❤️</title>
+<style>
+    body {
+        margin: 0;
+        padding: 0;
+        background: #0f172a;
+        color: #22c55e;
+        font-family: monospace;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        height: 100vh;
+        text-align: center;
+    }
+    .box {
+        padding: 20px;
+        max-width: 90%;
+    }
+    button {
+        margin: 15px;
+        padding: 15px 25px;
+        font-size: 20px;
+        cursor: pointer;
+        border: none;
+        border-radius: 10px;
+        background: #22c55e;
+        color: black;
+        transition: all 0.3s ease;
+    }
+    #noBtn {
+        position: relative;
+    }
+</style>
+</head>
+<body>
+
+<div class="box">
+    <h2 id="text"></h2>
+    <div id="buttons" style="display:none;">
+        <button onclick="yesClicked()">YES 💖</button>
+        <button id="noBtn" onclick="noClicked()">NO 😜</button>
+    </div>
+</div>
+
+<script>
+const lines = [
+    "Initializing feelings.exe...",
+    "Loading memories...",
+    "Compiling smiles...",
+    "Debugging my heart...",
+    "",
+    "Result: You are the best thing in my life ❤️",
+    "",
+    "Will you be mine?"
+];
+
+let i = 0;
+let textEl = document.getElementById("text");
+
+function typeLine() {
+    if (i < lines.length) {
+        textEl.innerHTML += lines[i] + "<br>";
+        i++;
+        setTimeout(typeLine, 700);
+    } else {
+        document.getElementById("buttons").style.display = "block";
+    }
+}
+
+typeLine();
+
+function noClicked() {
+    const btn = document.getElementById("noBtn");
+    btn.style.transform = `translate(${Math.random()*80 - 40}px, ${Math.random()*80 - 40}px)`;
+}
+
+function yesClicked() {
+    document.body.innerHTML = `
+        <h1 style="color:#f472b6; font-family:sans-serif;">
+            She said YES 💍❤️<br><br>
+            Best commit of my life.
+        </h1>
+        <canvas id="confetti"></canvas>
+    `;
+    startConfetti();
+}
+
+// Confetti effect
+function startConfetti() {
+    const canvas = document.getElementById('confetti');
+    const ctx = canvas.getContext('2d');
+    canvas.width = window.innerWidth;
+    canvas.height = window.innerHeight;
+    const confetti = [];
+    for(let i=0;i<150;i++){
+        confetti.push({
+            x: Math.random()*canvas.width,
+            y: Math.random()*canvas.height,
+            r: Math.random()*6+4,
+            d: Math.random()*150+50,
+            color: `hsl(${Math.random()*360},100%,50%)`,
+            tilt: Math.random()*10-10,
+            tiltAngleIncremental: Math.random()*0.07+0.05
+        });
+    }
+    function draw() {
+        ctx.clearRect(0,0,canvas.width,canvas.height);
+        confetti.forEach((c)=>{
+            ctx.beginPath();
+            ctx.lineWidth = c.r/2;
+            ctx.strokeStyle = c.color;
+            ctx.moveTo(c.x+c.tilt+c.r/2, c.y);
+            ctx.lineTo(c.x+c.tilt, c.y+c.tilt+c.r/2);
+            ctx.stroke();
+        });
+        update();
+    }
+    function update() {
+        confetti.forEach((c,i)=>{
+            c.tiltAngle += c.tiltAngleIncremental;
+            c.y += (Math.cos(c.d) + 3 + c.r/2)/2;
+            c.x += Math.sin(c.d);
+            c.tilt = Math.sin(c.tiltAngle) * 15;
+            if(c.y > canvas.height) confetti[i].y = -10;
+        });
+        requestAnimationFrame(draw);
+    }
+    draw();
+}
+</script>
+
+</body>
+</html>
